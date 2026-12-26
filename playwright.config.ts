@@ -1,6 +1,6 @@
 
 import 'dotenv/config';
-import { defineConfig } from '@playwright/test';
+import { defineConfig, type Project } from '@playwright/test';
 import { browserProjects } from './config/browser.config';
 import { environment } from './config/environment.config';
 import { testConfig } from './config/test.config';
@@ -45,5 +45,5 @@ export default defineConfig({
     video: 'retain-on-failure',
   },
 
-  projects: browserProjects,
+  projects: browserProjects as Project[],
 });

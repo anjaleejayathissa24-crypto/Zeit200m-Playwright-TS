@@ -1,14 +1,19 @@
+
 import { devices } from '@playwright/test';
 import { environment } from './environment.config';
 
-const webkitBrowserName: 'chromium' | 'webkit' =
-  process.platform === 'win32' ? 'chromium' : 'webkit';
-
 export const browserProjects = [
+  // Partner - Chromium
   {
     name: 'partner-chromium',
-    use: { ...devices['Desktop Chrome'], baseURL: environment.partnerBaseURL },
+    use: {
+      ...devices['Desktop Chrome'],
+      browserName: 'chromium',
+      baseURL: environment.partnerBaseURL,
+    },
   },
+
+  // TestHub - Chromium
   {
     name: 'testhub-chromium',
     testIgnore: [
@@ -41,19 +46,31 @@ export const browserProjects = [
       '**/screenshot-taker/screenshot-taker-search-filter.spec.ts',
       '**/screenshot-taker/screenshot-taker-ui.spec.ts',
     ],
-    use: { ...devices['Desktop Chrome'], baseURL: environment.testHubBaseURL },
+    use: {
+      ...devices['Desktop Chrome'],
+      browserName: 'chromium',
+      baseURL: environment.testHubBaseURL,
+    },
   },
+
+  // Partner - Firefox
   {
     name: 'partner-firefox',
     grep: /@cross-browser/,
-    use: { ...devices['Desktop Firefox'], baseURL: environment.partnerBaseURL },
+    use: {
+      ...devices['Desktop Firefox'],
+      browserName: 'firefox',
+      baseURL: environment.partnerBaseURL,
+    },
   },
+
+  // Partner - WebKit
   {
     name: 'partner-webkit',
     grep: /@cross-browser/,
     use: {
       ...devices['Desktop Safari'],
-      browserName: webkitBrowserName,
+      browserName: 'webkit',
       baseURL: environment.partnerBaseURL,
     },
   },
