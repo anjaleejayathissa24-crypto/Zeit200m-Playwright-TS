@@ -1,0 +1,52 @@
+
+name: Zeit200M Postman API Testing
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  postman-api-tests:
+    name: Newman API Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Create Reports Directory
+        run: mkdir -p reports
+
+      - name: Run Postman API Tests
+        run: |
+          npx newman run "postman/collections/Zeit200M API Testing.postman_collection.json" \
+            --env-var "baseUrl=$API_BASE_URL" \
+            --env-var "email=$API_TEST_EMAIL" \
+            --env-var "password=$API_TEST_PASSWORD" \
+            --reporters cli,htmlextra \
+            --reporter-htmlextra-export reports/postman-api-report.html
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          API_TEST_EMAIL: ${{ secrets.API_TEST_EMAIL }}
+          API_TEST_PASSWORD: ${{ secrets.API_TEST_PASSWORD }}
+
+      - name: Upload Postman API Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zeit200m-postman-api-report
+          path: reports/postman-api-report.html
+          if-no-files-found: warn
+          retention-days: 14
