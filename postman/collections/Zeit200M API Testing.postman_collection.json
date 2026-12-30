@@ -24,6 +24,7 @@
                                                                                     "",
                                                                                     "pm.test(\"Session cookie received\", function () {",
                                                                                     "    // The 403 response might not contain the session cookies.",
+                                            
                                                                                     "    // Only check for cookies if the status is 200.",
                                                                                     "    if (pm.response.code === 200) {",
                                                                                     "        const cookies = pm.cookies.toObject();",
