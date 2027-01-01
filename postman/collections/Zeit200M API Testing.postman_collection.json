@@ -37,18 +37,12 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Login successful\", function () {",
-                  "    pm.expect([200, 201]).to.include(pm.response.code);",
+                  "    pm.response.to.have.status(200);",
                   "});",
                   "",
                   "pm.test(\"Session cookie received\", function () {",
-                  "    // The 403 response might not contain the session cookies.",
-                  "    // Only check for cookies if the status is 200.",
-                  "    if (pm.response.code === 200) {",
-                  "        const cookies = pm.cookies.toObject();",
-                  "        pm.expect(Object.keys(cookies).length).to.be.above(0);",
-                  "    } else {",
-                  "        pm.expect(true).to.be.true; // Skip check for non-200",
-                  "    }",
+                  "    const cookies = pm.cookies.toObject();",
+                  "    pm.expect(Object.keys(cookies).length).to.be.above(0);",
                   "});"
                 ]
               }
