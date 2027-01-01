@@ -17,10 +17,10 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
           node-version: lts/*
           cache: npm
@@ -38,37 +38,37 @@ jobs:
         run: npx playwright test --project=partner-chromium
         env:
           CI: true
-          PARTNER_BASE_URL: ${{ secrets.PARTNER_BASE_URL }}
-          PARTNER_TEST_EMAIL: ${{ secrets.PARTNER_TEST_EMAIL }}
-          PARTNER_TEST_PASSWORD: ${{ secrets.PARTNER_TEST_PASSWORD }}
+          PARTNER_BASE_URL: ${{ secrets.PARTNER_BASE_URL || 'https://partnertest.200m.website' }}
+          PARTNER_TEST_USER_EMAIL: ${{ secrets.PARTNER_TEST_USER_EMAIL || secrets.PARTNER_TEST_EMAIL || secrets.TEST_USER_EMAIL || secrets.TEST_EMAIL }}
+          PARTNER_TEST_USER_PASSWORD: ${{ secrets.PARTNER_TEST_USER_PASSWORD || secrets.PARTNER_TEST_PASSWORD || secrets.TEST_USER_PASSWORD || secrets.TEST_PASSWORD }}
 
       - name: Run TestHub Chromium Tests
         run: npx playwright test --project=testhub-chromium
         env:
           CI: true
-          TESTHUB_BASE_URL: ${{ secrets.TESTHUB_BASE_URL }}
-          TESTHUB_TEST_EMAIL: ${{ secrets.TESTHUB_TEST_EMAIL }}
-          TESTHUB_TEST_PASSWORD: ${{ secrets.TESTHUB_TEST_PASSWORD }}
+          TESTHUB_BASE_URL: ${{ secrets.TESTHUB_BASE_URL || 'https://testhub.200m.website' }}
+          TESTHUB_TEST_USER_EMAIL: ${{ secrets.TESTHUB_TEST_USER_EMAIL || secrets.TESTHUB_TEST_EMAIL || secrets.TEST_USER_EMAIL || secrets.TEST_EMAIL }}
+          TESTHUB_TEST_USER_PASSWORD: ${{ secrets.TESTHUB_TEST_USER_PASSWORD || secrets.TESTHUB_TEST_PASSWORD || secrets.TEST_USER_PASSWORD || secrets.TEST_PASSWORD }}
 
       - name: Run Firefox Tests
         run: npx playwright test --project=partner-firefox
         env:
           CI: true
-          PARTNER_BASE_URL: ${{ secrets.PARTNER_BASE_URL }}
-          PARTNER_TEST_EMAIL: ${{ secrets.PARTNER_TEST_EMAIL }}
-          PARTNER_TEST_PASSWORD: ${{ secrets.PARTNER_TEST_PASSWORD }}
+          PARTNER_BASE_URL: ${{ secrets.PARTNER_BASE_URL || 'https://partnertest.200m.website' }}
+          PARTNER_TEST_USER_EMAIL: ${{ secrets.PARTNER_TEST_USER_EMAIL || secrets.PARTNER_TEST_EMAIL || secrets.TEST_USER_EMAIL || secrets.TEST_EMAIL }}
+          PARTNER_TEST_USER_PASSWORD: ${{ secrets.PARTNER_TEST_USER_PASSWORD || secrets.PARTNER_TEST_PASSWORD || secrets.TEST_USER_PASSWORD || secrets.TEST_PASSWORD }}
 
       - name: Run WebKit Tests
         run: npx playwright test --project=partner-webkit
         env:
           CI: true
-          PARTNER_BASE_URL: ${{ secrets.PARTNER_BASE_URL }}
-          PARTNER_TEST_EMAIL: ${{ secrets.PARTNER_TEST_EMAIL }}
-          PARTNER_TEST_PASSWORD: ${{ secrets.PARTNER_TEST_PASSWORD }}
+          PARTNER_BASE_URL: ${{ secrets.PARTNER_BASE_URL || 'https://partnertest.200m.website' }}
+          PARTNER_TEST_USER_EMAIL: ${{ secrets.PARTNER_TEST_USER_EMAIL || secrets.PARTNER_TEST_EMAIL || secrets.TEST_USER_EMAIL || secrets.TEST_EMAIL }}
+          PARTNER_TEST_USER_PASSWORD: ${{ secrets.PARTNER_TEST_USER_PASSWORD || secrets.PARTNER_TEST_PASSWORD || secrets.TEST_USER_PASSWORD || secrets.TEST_PASSWORD }}
 
       - name: Upload Playwright HTML Report
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v4
         with:
           name: playwright-report
           path: |

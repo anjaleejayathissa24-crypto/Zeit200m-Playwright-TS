@@ -38,9 +38,9 @@ jobs:
             --reporters cli,htmlextra \
             --reporter-htmlextra-export reports/postman-api-report.html
         env:
-          API_BASE_URL: ${{ secrets.API_BASE_URL }}
-          API_TEST_EMAIL: ${{ secrets.API_TEST_EMAIL }}
-          API_TEST_PASSWORD: ${{ secrets.API_TEST_PASSWORD }}
+          API_BASE_URL: ${{ secrets.API_BASE_URL || secrets.PARTNER_BASE_URL || 'https://partnertest.200m.website' }}
+          API_TEST_EMAIL: ${{ secrets.API_TEST_USER_EMAIL || secrets.API_TEST_EMAIL || secrets.PARTNER_TEST_USER_EMAIL || secrets.PARTNER_TEST_EMAIL || secrets.TEST_USER_EMAIL || secrets.TEST_EMAIL }}
+          API_TEST_PASSWORD: ${{ secrets.API_TEST_USER_PASSWORD || secrets.API_TEST_PASSWORD || secrets.PARTNER_TEST_USER_PASSWORD || secrets.PARTNER_TEST_PASSWORD || secrets.TEST_USER_PASSWORD || secrets.TEST_PASSWORD }}
 
       - name: Upload Postman API Report
         if: always()
