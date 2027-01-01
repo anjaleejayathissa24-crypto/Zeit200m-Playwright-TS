@@ -30,6 +30,7 @@ export class LoginPage {
       () =>
         !/^\/login\/?$/.test(window.location.pathname) ||
         document.body?.innerText.includes('You are being rate limited') === true ||
+        /invalid credentials|incorrect email|incorrect password|authentication failed/i.test(document.body?.innerText ?? '') ||
         [...document.querySelectorAll('button')].some(
           (button) =>
             button.getClientRects().length > 0 &&
@@ -41,6 +42,18 @@ export class LoginPage {
     );
 
     await this.throwIfRateLimited();
+    await this.throwIfInvalidCredentials();
+  }
+
+  private async throwIfInvalidCredentials(): Promise<void> {
+    const invalidCredentials = this.page.getByText(
+      /invalid credentials|incorrect email|incorrect password|authentication failed/i,
+    ).first();
+    if (await invalidCredentials.isVisible()) {
+      throw new Error(
+        'Login rejected: invalid credentials. Verify the test account email and password in Jenkins credentials.',
+      );
+    }
   }
 
   private async throwIfRateLimited(response?: Response | null): Promise<void> {

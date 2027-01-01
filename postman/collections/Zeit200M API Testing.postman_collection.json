@@ -6,6 +6,30 @@
     "_exporter_id": "58837145",
     "_collection_link": "https://go.postman.co/collection/58837145-688af0b8-7abe-4800-a842-975c236d5d57?source=collection_link"
   },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const mutatingMethod = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(pm.request.method.toUpperCase());",
+          "if (mutatingMethod) {",
+          "  pm.sendRequest({",
+          "    url: pm.variables.replaceIn('{{baseUrl}}/api/auth/csrf-token'),",
+          "    method: 'GET'",
+          "  }, function (err, res) {",
+          "    if (err) { throw err; }",
+          "    const body = res.json();",
+          "    const token = body && body.csrfToken;",
+          "    if (!token) { throw new Error('Missing CSRF token'); }",
+          "    pm.variables.set('csrf_token', token);",
+          "    pm.request.headers.upsert({ key: 'x-csrf-token', value: token });",
+          "  });",
+          "}"
+        ]
+      }
+    }
+  ],
   "item": [
     {
       "name": "Authentication",
@@ -2977,7 +3001,7 @@
                 "exec": [
                   "// Fetch a fresh CSRF token (the server also sets the matching __Host-csrf-token cookie)",
                   "pm.sendRequest({",
-                  "  url: '{{baseUrl}}/api/auth/csrf-token',",
+                  "  url: pm.variables.replaceIn('{{baseUrl}}/api/auth/csrf-token'),",
                   "  method: 'GET'",
                   "}, function (err, res) {",
                   "  if (err) { console.error('CSRF fetch failed', err); return; }",
@@ -7120,7 +7144,7 @@
                   "console.log(\"Response Content-Type:\", pm.response.headers.get(\"Content-Type\"));",
                   "var loginBodyPreviewText = pm.response.text();",
                   "console.log(\"Response body preview:\", loginBodyPreviewText.substring(0, 1000));",
-                  "pm.test(\"Login returns 403 (Blocked)\", function() { pm.response.to.have.status(403); });",
+                  "pm.test(\"Login successful\", function() { pm.response.to.have.status(200); });",
                   "pm.test(\"Response time is reasonable\", function() { pm.expect(pm.response.responseTime).to.be.below(2000); });",
                   "pm.test(\"Content-Type is present\", function() { pm.response.to.have.header(\"Content-Type\"); });",
                   "console.log(\"========== END DIAGNOSTICS ==========\");"
